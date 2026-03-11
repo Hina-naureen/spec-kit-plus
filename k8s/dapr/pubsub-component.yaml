@@ -1,0 +1,17 @@
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: learnflow-pubsub
+  namespace: learnflow
+spec:
+  type: pubsub.kafka
+  version: v1
+  metadata:
+    - name: brokers
+      value: "kafka.default.svc.cluster.local:9092"
+    - name: consumerGroup
+      value: "learnflow-consumers"
+    - name: authRequired
+      value: "false"
+    - name: initialOffset
+      value: "newest"
